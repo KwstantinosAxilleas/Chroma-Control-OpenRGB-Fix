@@ -30,6 +30,18 @@ copyright holders.
 OpenRGB is used as a separate backend executable.
 The original software remains subject to its own license.
 
+## hidapi-hotplug
+
+- Version: 0.15.0
+- Commit: 238df449ecc0a56a70a3c8f4ebf46bb46857af27
+- Source: https://codeberg.org/OpenRGB/hidapi-hotplug
+- Licenses: BSD, GPLv3, or original HIDAPI license
+
+This library is included as an OpenRGB dependency.
+
+The corresponding source archive and original license
+files are provided alongside the release assets.
+
 ## PawnIO
 
 - Version: 2.2.0.0
