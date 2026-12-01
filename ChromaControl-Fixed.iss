@@ -14,6 +14,7 @@ Compression=lzma2
 SolidCompression=yes
 Uninstallable=yes
 [Files]
+Source: "ValidateUser.ps1"; Flags: dontcopy
 Source: "app\*"; DestDir: "{app}"; Excludes: "Qt5Core.dll,Qt5Gui.dll,Qt5Widgets.dll"; Flags: recursesubdirs createallsubdirs ignoreversion
 Source: "OpenRGB.json"; DestDir: "{localappdata}\ChromaControl\config"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "ChromaControl.db"; DestDir: "{localappdata}\ChromaControl"; Flags: onlyifdoesntexist uninsneveruninstall
@@ -24,15 +25,39 @@ Source: "PawnIO_setup.exe"; Flags: dontcopy
 [Icons]
 Name: "{group}\Chroma Control"; Filename: "{app}\ChromaControl.App.exe"
 [UninstallRun]
-Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -File ""{app}\Remove.ps1"""; Flags: waituntilterminated; RunOnceId: "RemoveTask"
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy RemoteSigned -File ""{app}\Remove.ps1"""; Flags: waituntilterminated; RunOnceId: "RemoveTask"
 [Code]
 function InitializeSetup(): Boolean;
+var
+  Code: Integer;
 begin
   Result := False;
-  if DirExists('C:\Program Files\Chroma Control') or DirExists(ExpandConstant('{localappdata}\ChromaControl')) then begin
-    MsgBox('Existing Chroma Control installation or settings found. This prototype is for a clean Windows account only. No changes were made.', mbError, MB_OK);
+
+  ExtractTemporaryFile('ValidateUser.ps1');
+
+  if not Exec(
+    ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+    '-NoProfile -ExecutionPolicy RemoteSigned -File "' +
+    ExpandConstant('{tmp}\ValidateUser.ps1') + '"',
+    '', SW_HIDE, ewWaitUntilTerminated, Code
+  ) then begin
+    MsgBox('User validation could not be started.', mbError, MB_OK);
     exit;
   end;
+
+  if Code <> 0 then begin
+    MsgBox('Please run Setup from your own administrator account.',
+      mbError, MB_OK);
+    exit;
+  end;
+
+  if DirExists('C:\Program Files\Chroma Control') or
+     DirExists(ExpandConstant('{localappdata}\ChromaControl')) then begin
+    MsgBox('Existing Chroma Control installation or settings found. No changes were made.',
+      mbError, MB_OK);
+    exit;
+  end;
+
   Result := True;
 end;
 function PrepareToInstall(var NeedsRestart: Boolean): String;
@@ -53,7 +78,7 @@ procedure CurStepChanged(CurStep: TSetupStep);
 var Code: Integer;
 begin
   if CurStep = ssPostInstall then begin
-    if not Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'), '-NoProfile -File "' + ExpandConstant('{app}\Configure.ps1') + '"', '', SW_SHOW, ewWaitUntilTerminated, Code) then MsgBox('Could not launch task configuration.', mbError, MB_OK)
+    if not Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'), '-NoProfile -ExecutionPolicy RemoteSigned -File "' + ExpandConstant('{app}\Configure.ps1') + '"', '', SW_SHOW, ewWaitUntilTerminated, Code) then MsgBox('Could not launch task configuration.', mbError, MB_OK)
     else if Code <> 0 then MsgBox('Task configuration failed. Check PowerShell policy and prerequisite installation. Exit code: ' + IntToStr(Code), mbError, MB_OK);
   end;
 end;
