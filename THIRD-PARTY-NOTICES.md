@@ -34,10 +34,18 @@ The original software remains subject to its own license.
 
 - Version: 2.2.0.0
 - Developer: namazso
+- Website: https://pawnio.eu/
+- Source: https://github.com/namazso/PawnIO
+- Official installer: https://github.com/namazso/PawnIO.Setup
 
-PawnIO provides hardware access for the OpenRGB backend.
-Its applicable license and redistribution terms must be
-preserved and verified before public binary distribution.
+The official binary edition is proprietary.
+Redistribution of the official installer is permitted
+according to the developer's licensing documentation.
+
+The original installer is bundled without modification.
+
+Licensing reference:
+https://github.com/namazso/PawnIO.Modules/wiki/Using-PawnIO-Modules
 
 ## Inno Setup
 
