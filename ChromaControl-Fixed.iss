@@ -14,7 +14,7 @@ Compression=lzma2
 SolidCompression=yes
 Uninstallable=yes
 [Files]
-Source: "app\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
+Source: "app\*"; DestDir: "{app}"; Excludes: "Qt5Core.dll,Qt5Gui.dll,Qt5Widgets.dll"; Flags: recursesubdirs createallsubdirs ignoreversion
 Source: "OpenRGB.json"; DestDir: "{localappdata}\ChromaControl\config"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "ChromaControl.db"; DestDir: "{localappdata}\ChromaControl"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "Configure.ps1"; DestDir: "{app}"
