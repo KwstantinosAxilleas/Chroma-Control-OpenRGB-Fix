@@ -65,6 +65,34 @@ Inno Setup is used to compile the custom Windows installer.
 
 - Website: https://jrsoftware.org/
 
+## Qt 6
+
+- Version: 6.8.3
+- Copyright: The Qt Company Ltd. and contributors
+- Website: https://www.qt.io/
+- Source: https://download.qt.io/archive/qt/6.8/6.8.3/
+
+### Included Libraries
+
+- Qt6Core
+- Qt6Core5Compat
+- Qt6Gui
+- Qt6OpenGL
+- Qt6Widgets
+
+Qt is used by the OpenRGB backend.
+
+The corresponding upstream source archives are provided
+alongside the release assets:
+
+- qtbase-everywhere-src-6.8.3.zip
+- qt5compat-everywhere-src-6.8.3.zip
+
+Applicable LGPL, GPL and third-party license texts are
+included in the source archives.
+
+Qt components remain subject to their respective licenses.
+
 ## Razer Synapse
 
 Razer Synapse and Razer Chroma are products of Razer Inc.
