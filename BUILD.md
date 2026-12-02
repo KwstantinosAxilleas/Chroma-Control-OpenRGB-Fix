@@ -35,6 +35,7 @@ excluded from the Git repository.
     ├── ChromaControl-Fixed.iss
     ├── Configure.ps1
     ├── Remove.ps1
+    ├── ValidateUser.ps1
     ├── OpenRGB.json
     ├── ChromaControl.db
     ├── OpenRGB_1.1_Windows_64_8e16de2.msi
@@ -61,7 +62,10 @@ OpenRGB backend or WinRing0 components.
 
 ## Build Output
 
-    output/ChromaControl-Fixed-Setup.exe
+    output/ChromaControl-Fixed-Setup-CleanUninstall.exe
+    output/SHA256SUMS.txt
+
+`Build.cmd` generates the SHA-256 checksum after a successful compile.
 
 ## Security Notes
 

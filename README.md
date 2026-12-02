@@ -44,6 +44,10 @@ The installer is currently experimental and pending clean-installation testing.
 7. Restart your computer.
 8. Open Razer Chroma Studio.
 
+## Uninstallation
+
+Uninstall removes Chroma Control and its scheduled task, including settings, logs, and the database in `%LOCALAPPDATA%\ChromaControl`. Back up your settings first. Shared OpenRGB and PawnIO stay installed.
+
 ## Technical Changes
 
 The `FindExecutablePath()` method inside
@@ -53,7 +57,7 @@ The `FindExecutablePath()` method inside
 
 The existing SDK communication protocol and localhost port 22742 were retained.
 
-Windows Task Scheduler launches `ChromaControl.Service.exe` with elevated privileges.
+Windows Task Scheduler launches `ChromaControl.Service.exe` with elevated privileges 30 seconds after sign-in.
 
 The HID LampArray detector is disabled to prevent OpenRGB from detecting Razer devices already managed by Synapse.
 

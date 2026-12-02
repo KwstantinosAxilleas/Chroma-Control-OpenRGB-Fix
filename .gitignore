@@ -3,6 +3,9 @@ output/
 bin/
 obj/
 app/
+/lg-patch/
+/Build+LG.cmd
+/backup-before-*/
 
 # Compiled binaries and installers
 *.exe
@@ -16,6 +19,7 @@ app/
 *.db
 *.db-shm
 *.db-wal
+/OpenRGB.json
 
 # Logs and temporary files
 *.log

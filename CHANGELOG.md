@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented here.
 
+## [Unreleased]
+
+- Delay elevated startup by 30 seconds after Windows sign-in.
+- Reuse compatible startup tasks and report task configuration failures.
+- Remove local Chroma Control settings, logs, and the database on uninstall.
+- Handle OpenRGB MSI restart requests and generate a SHA-256 checksum for the installer.
+
 ## [1.0.0-beta.1] - 2026-12-01
 
 ### Added
